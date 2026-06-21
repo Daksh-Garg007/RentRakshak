@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RentRakshak — AI Lease Guardian</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🛡️</span>
+      <span class="brand-name">Rent<span class="accent">Rakshak</span></span>
+    </div>
+  </header>
+
+  <!-- LANDING SECTION -->
+
+  <section class="hero">
+    <span class="hero-badge">🛡 AI-Powered Rental Agreement Protection</span>
+    <h1 class="hero-brand">Rent<span class="accent-text">Rakshak</span></h1>
+    <p class="hero-tagline">Catching unfair rental clauses <span class="tagline-accent">before you sign.</span></p>
+    <p class="hero-sub">Analyze rental agreements instantly. Detect hidden risks. Sign with confidence.</p>
+    <a href="#demo" class="hero-cta">Try it now ↓</a>
+  </section>
+
+  <section class="trust-row">
+    <div class="trust-item"><span class="trust-icon">🛡</span> Tenant Protection</div>
+    <div class="trust-item"><span class="trust-icon">⚡</span> Instant Analysis</div>
+    <div class="trust-item"><span class="trust-icon">📄</span> Contract Intelligence</div>
+    <div class="trust-item"><span class="trust-icon">✅</span> Sign With Confidence</div>
+  </section>
+
+  <section class="highlights">
+    <h2 class="section-heading">Why <span class="accent-text">RentRakshak?</span></h2>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <span class="highlight-icon">🔍</span>
+        <h3>Detect Hidden Risks</h3>
+        <p>Identify problematic clauses before signing.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-icon">⚖</span>
+        <h3>Fair Rental Agreements</h3>
+        <p>Understand terms clearly and confidently.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-icon">🛡</span>
+        <h3>Reduce Rental Disputes</h3>
+        <p>Prevent misunderstandings before they happen.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-icon">🤝</span>
+        <h3>Rent With Confidence</h3>
+        <p>Make informed decisions backed by AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-lead-in" id="demo">
+    <h2 class="section-heading">See It In <span class="accent-text">Action</span></h2>
+  </section>
+
+  <main>
+    <div class="demo-frame">
+
+    <!-- Upload -->
+    <section id="upload-screen" class="screen active">
+      <h1>Upload your rental agreement</h1>
+      <p class="sub">A photo or screenshot works fine. We'll check it against India's Model Tenancy Act and 2025 rent rules.</p>
+
+      <label for="file-input" class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <div class="dropzone-content">
+          <span class="dropzone-icon">📄</span>
+          <span class="dropzone-text">Tap to choose a photo of your agreement</span>
+          <span class="dropzone-hint">JPG or PNG, one page at a time</span>
+        </div>
+      </label>
+
+      <img id="preview-img" class="preview" alt="Agreement preview" hidden />
+
+      <button id="analyze-btn" class="primary-btn" disabled>Analyze agreement</button>
+
+      <div id="history-section" class="history-section" hidden>
+        <h3 class="history-heading">Recent checks (on this device)</h3>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section id="loading-screen" class="screen">
+      <div class="spinner"></div>
+      <p class="loading-text">Reading every clause against the Model Tenancy Act…</p>
+    </section>
+
+    <!-- Results -->
+    <section id="results-screen" class="screen">
+      <button id="back-btn" class="text-btn">← Check another agreement</button>
+
+      <div class="score-card">
+        <div class="score-ring" id="score-ring">
+          <span class="score-ring-inner">
+            <span id="score-value">--</span>
+            <span class="score-max">/100</span>
+          </span>
+        </div>
+        <p id="score-verdict" class="score-verdict">—</p>
+      </div>
+
+      <h2 class="flags-heading">What we found</h2>
+      <div id="flags-list" class="flags-list"></div>
+
+      <button id="negotiate-btn" class="primary-btn secondary">Draft a negotiation message</button>
+      <div id="negotiate-output" class="negotiate-box" hidden></div>
+      <button id="copy-negotiate-btn" class="text-btn copy-btn" hidden>📋 Copy message</button>
+    </section>
+
+    <!-- Error state -->
+    <section id="error-screen" class="screen">
+      <h1>Something didn't work</h1>
+      <p class="sub" id="error-text">We couldn't read that agreement. Try a clearer photo.</p>
+      <button id="error-back-btn" class="primary-btn">Try again</button>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>RentRakshak — Catching unfair rental clauses before you sign.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

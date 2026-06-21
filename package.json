@@ -1,0 +1,10 @@
+{
+  "name": "rentrakshak",
+  "version": "1.0.0",
+  "description": "AI-powered rental agreement fairness analysis for Indian tenants",
+  "type": "module",
+  "scripts": {
+    "test": "node --test api/__tests__/*.test.js"
+  },
+  "license": "MIT"
+}
