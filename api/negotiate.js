@@ -13,10 +13,7 @@ export default async function handler(req, res) {
 
   const { flags } = req.body || {};
 
-  // Previously: flags came straight from the client and were concatenated
-  // directly into the Gemini prompt with no sanitization — a clear
-  // prompt-injection vector (a malicious POST body could inject fake
-  // instructions into flag titles/explanations). Now every flag is
+  // every flag is
   // type-checked, length-capped, and stripped of newlines/control
   // characters before it ever reaches the prompt.
   const flagCheck = validateAndSanitizeFlags(flags);

@@ -204,9 +204,7 @@ function resetToUpload() {
   previewImg.hidden = true;
   analyzeBtn.disabled = true;
 
-  // Previously this didn't clear the ring/flags, so a brief stale flash
-  // of the last result could appear before new data loaded. Now reset
-  // explicitly.
+
   const ring = document.getElementById("score-ring");
   ring.style.setProperty("--score-pct", "0");
   ring.style.setProperty("--ring-color", "#8E8DAE");

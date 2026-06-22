@@ -4,7 +4,7 @@ import { enforceRateLimit } from "./lib/rateLimiter.js";
 import { applyCors, validateImage } from "./lib/validation.js";
 
 export default async function handler(req, res) {
-  if (applyCors(req, res)) return; // handled OPTIONS preflight
+  if (applyCors(req, res)) return; 
 
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Use POST" });
